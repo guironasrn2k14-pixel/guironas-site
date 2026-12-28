@@ -89,7 +89,7 @@ export default function About() {
           >
             <div className="aspect-[4/5] md:aspect-square rounded-2xl overflow-hidden relative border border-white/5">
               <img
-                src="/museu.pgn.jpg"
+                src={`${import.meta.env.BASE_URL}museu.pgn.jpg`}
                 alt="Guilherme - Editor Audiovisual"
                 className="w-full h-full object-cover transition-all duration-700"
               />
