@@ -60,7 +60,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-4">
         <a
           href="#home"
-          className="text-xl sm:text-2xl font-bold tracking-tighter hover:text-accent transition-colors whitespace-nowrap"
+          className="text-xl sm:text-2xl font-display font-bold tracking-[-0.03em] hover:text-accent transition-colors whitespace-nowrap"
         >
           GUI<span className="text-accent">RONAS</span>
         </a>
@@ -72,7 +72,7 @@ export default function Header() {
               <a
                 key={link.key}
                 href={link.href}
-                className="text-sm font-medium text-gray-400 hover:text-white transition-colors uppercase tracking-widest whitespace-nowrap"
+                className="text-[13px] font-sans font-medium text-gray-400 hover:text-white transition-colors tracking-[0.04em] whitespace-nowrap"
               >
                 {t(link.key)}
               </a>
@@ -84,7 +84,7 @@ export default function Header() {
             <div className="flex items-center p-1 bg-card-bg border border-white/10 rounded-full">
               <button
                 onClick={() => setLanguage('pt')}
-                className={`px-2.5 py-1 text-[11px] font-bold tracking-widest uppercase rounded-full transition-all duration-300 ${
+                className={`px-2.5 py-1 text-[11px] font-mono font-semibold tracking-wider uppercase rounded-full transition-all duration-300 cursor-pointer ${
                   language === 'pt' ? 'bg-white text-black shadow-md' : 'text-gray-500 hover:text-white'
                 }`}
               >
@@ -92,7 +92,7 @@ export default function Header() {
               </button>
               <button
                 onClick={() => setLanguage('en')}
-                className={`px-2.5 py-1 text-[11px] font-bold tracking-widest uppercase rounded-full transition-all duration-300 ${
+                className={`px-2.5 py-1 text-[11px] font-mono font-semibold tracking-wider uppercase rounded-full transition-all duration-300 cursor-pointer ${
                   language === 'en' ? 'bg-white text-black shadow-md' : 'text-gray-500 hover:text-white'
                 }`}
               >
@@ -100,7 +100,7 @@ export default function Header() {
               </button>
               <button
                 onClick={() => setLanguage('es')}
-                className={`px-2.5 py-1 text-[11px] font-bold tracking-widest uppercase rounded-full transition-all duration-300 ${
+                className={`px-2.5 py-1 text-[11px] font-mono font-semibold tracking-wider uppercase rounded-full transition-all duration-300 cursor-pointer ${
                   language === 'es' ? 'bg-white text-black shadow-md' : 'text-gray-500 hover:text-white'
                 }`}
               >
@@ -110,14 +110,15 @@ export default function Header() {
 
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-gray-800 transition-colors text-gray-400 hover:text-white"
+              className="p-2 rounded-full hover:bg-gray-800 transition-colors text-gray-400 hover:text-white cursor-pointer"
+              aria-label="Alternar tema"
             >
-              {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+              {isDarkMode ? <Sun size={19} /> : <Moon size={19} />}
             </button>
 
             <a
               href="#contact"
-              className="px-6 py-2.5 bg-accent hover:bg-red-600 text-white text-sm font-bold rounded-full transition-all uppercase tracking-wider whitespace-nowrap"
+              className="px-5 py-2.5 bg-accent hover:bg-rose-600 text-white text-[13px] font-sans font-semibold rounded-full transition-all tracking-tight whitespace-nowrap"
             >
               {t('nav.cta')}
             </a>

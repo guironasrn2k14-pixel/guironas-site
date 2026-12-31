@@ -43,7 +43,7 @@ export default function Clients() {
     <section id="clients" className="py-24 bg-transparent relative">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col mb-16 text-center">
-          <h2 className="text-4xl md:text-6xl font-display font-bold tracking-tighter">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-[-0.03em] leading-[1.05] text-[#F8FAFC] text-balance">
             {t('clients.title')}
           </h2>
         </div>
@@ -73,12 +73,12 @@ export default function Clients() {
                 </div>
 
                 <div className="w-full lg:w-2/3 flex flex-col items-center lg:items-start text-center lg:text-left gap-6 order-1 lg:order-2">
-                  <Quote className="text-accent/40 w-12 h-12 mb-2" />
-                  <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-[#F8FAFC] font-light leading-relaxed font-sans">
+                  <Quote className="text-accent/40 w-10 h-10 mb-1" />
+                  <p className="text-lg sm:text-xl md:text-2xl text-[#F8FAFC] font-normal leading-relaxed font-sans">
                     "{testimonials[activeIndex].quote}"
                   </p>
-                  <div className="mt-4">
-                    <h4 className="text-[#F8FAFC] font-bold text-lg font-display">
+                  <div className="mt-2">
+                    <h4 className="text-[#F8FAFC] font-bold text-lg font-display tracking-[-0.02em]">
                       {testimonials[activeIndex].client}
                     </h4>
                     <p className="text-[#8A919E] text-xs font-mono tracking-[0.08em] uppercase">{testimonials[activeIndex].role}</p>

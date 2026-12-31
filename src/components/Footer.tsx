@@ -7,7 +7,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -32,22 +32,18 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="bg-transparent py-14 border-t border-white/10">
+      <footer className="bg-transparent pt-14 pb-24 sm:pb-20 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
             <a
               href="#home"
-              className="text-xl font-bold tracking-tighter hover:text-accent transition-colors font-display"
+              className="text-xl font-bold tracking-[-0.03em] hover:text-accent transition-colors font-display"
             >
               GUI<span className="text-accent">RONAS</span>
             </a>
             <span className="text-neutral-700 hidden sm:inline">|</span>
-            <span className="text-xs text-[#8A919E] font-mono">
-              {language === "pt"
-                ? "Edição de Vídeo de Alto Impacto"
-                : language === "es"
-                ? "Edición de Video de Alto Impacto"
-                : "High-Impact Video Editing"}
+            <span className="text-xs text-[#8A919E] font-sans font-medium">
+              {t("footer.tagline")}
             </span>
           </div>
 
@@ -55,11 +51,7 @@ export default function Footer() {
           <div className="flex items-center gap-6 text-xs font-mono text-[#8A919E]">
             <a
               href={`https://wa.me/5511954629657?text=${encodeURIComponent(
-                language === "pt"
-                  ? "Olá Guironas!"
-                  : language === "es"
-                  ? "¡Hola Guironas!"
-                  : "Hello Guironas!"
+                t("floating.whatsapp_msg")
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -94,19 +86,14 @@ export default function Footer() {
 
         {/* Linha de Softwares & Pagamentos Globais */}
         <div className="max-w-7xl mx-auto px-6 mt-8 pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-mono text-[#8A919E]">
-            <span className="text-white font-medium uppercase tracking-wider mr-1">Pipeline:</span>
-            {['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'CapCut Pro', 'Color Grading', 'Sound Design'].map((tech) => (
-              <span key={tech} className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/5 text-[10px] text-[#CBD5E1]">
-                {tech}
-              </span>
-            ))}
-          </div>
+          <p className="text-[11px] font-mono text-[#8A919E]">
+            <span className="text-[#F8FAFC] font-medium uppercase tracking-wider mr-2">Pipeline:</span>
+            {t('about.pipeline.desc')}
+          </p>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/5 border border-emerald-500/20 text-[11px] font-mono text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>{t('footer.payments')}</span>
-          </div>
+          <p className="text-[11px] font-mono text-[#8A919E]">
+            {t('footer.payments')}
+          </p>
         </div>
       </footer>
 

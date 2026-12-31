@@ -48,18 +48,15 @@ export default function Workflow() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Header do Processo */}
         <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-accent/20 bg-accent/5 mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            <span className="text-[11px] font-mono tracking-widest text-accent uppercase font-bold">
-              {t("workflow.tag")}
-            </span>
-          </div>
+          <p className="text-xs font-mono tracking-[0.18em] text-accent uppercase font-semibold mb-3">
+            {t("workflow.tag")}
+          </p>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-[#F8FAFC] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-[#F8FAFC] tracking-[-0.03em] leading-[1.05] text-balance mb-4">
             {t("workflow.title")}
           </h2>
 
-          <p className="text-sm sm:text-base text-[#94A3B8] max-w-xl font-sans font-light">
+          <p className="text-sm sm:text-base text-[#94A3B8] max-w-xl font-sans font-normal leading-relaxed">
             {t("workflow.subtitle")}
           </p>
         </div>
@@ -77,35 +74,32 @@ export default function Workflow() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="relative flex flex-col justify-between p-6 rounded-2xl bg-[#1A1C23] border border-white/5 hover:border-accent/40 transition-all duration-300 group shadow-xl"
               >
-                {/* Topo do Card com Número e Badge */}
+                {/* Topo do Card com Número e Metadado limpo */}
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                      <Icon size={22} />
+                    <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-105 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                      <Icon size={20} />
                     </div>
-                    <span className="text-2xl font-mono font-bold text-white/20 group-hover:text-accent/60 transition-colors">
+                    <span className="text-2xl font-mono font-semibold text-white/20 group-hover:text-accent/70 transition-colors">
                       {step.num}
                     </span>
                   </div>
 
-                  <div className="mb-2">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-semibold">
-                      {step.badge}
-                    </span>
-                  </div>
+                  <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-accent/90 font-medium mb-2">
+                    {step.badge}
+                  </p>
 
-                  <h3 className="text-lg font-bold font-display text-[#F8FAFC] mb-2.5 uppercase tracking-wide">
+                  <h3 className="text-lg font-bold font-display text-[#F8FAFC] mb-2.5 tracking-[-0.02em] leading-[1.15]">
                     {step.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed font-sans font-light">
+                  <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed font-sans font-normal">
                     {step.desc}
                   </p>
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-[#8A919E]">
                   <span>{t("workflow.step.label")} {step.num} {t("workflow.step.of")} 04</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent/60" />
                 </div>
               </motion.div>
             );

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -18,14 +18,22 @@
 }
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-main-bg: var(--color-main-bg);
   --color-accent: var(--color-accent);
   --color-card-bg: var(--color-card-bg);
   --color-text: var(--color-text);
   --color-text-muted: var(--color-text-muted);
+}
+
+/* Editorial studio display rhythm */
+h1, h2, .font-display-editorial {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 html.lenis,
@@ -223,14 +231,16 @@ body, header, nav, footer, section, [class*="bg-card-bg"], [class*="bg-\[\#"], b
   opacity: 1 !important;
 }
 
-/* Container das Abas de Categoria */
+/* Container das Pastas de Portfólio */
+.light [data-folder-bar],
 .light .grid[class*="bg-\[\#1A1C23\]"] {
   background-color: #F3F4F6 !important;
   border: 1px solid #E5E7EB !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
 }
 
-/* Botão Selecionado das Abas (Fundo Escuro #0F172A com texto branco para destacar com clareza) */
+/* Pasta Selecionada (Fundo Escuro #0F172A com texto branco para contraste forte) */
+.light button[data-folder-tab="active"],
 .light button[class*="border-accent\/40"],
 .light button[class*="bg-\[\#121316\]"] {
   background-color: #0F172A !important;
@@ -239,45 +249,51 @@ body, header, nav, footer, section, [class*="bg-card-bg"], [class*="bg-\[\#"], b
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15) !important;
 }
 
+.light button[data-folder-tab="active"] span,
 .light button[class*="border-accent\/40"] span,
 .light button[class*="bg-\[\#121316\]"] span {
   color: #FFFFFF !important;
 }
 
+.light button[data-folder-tab="active"] [class*="text-accent"],
 .light button[class*="border-accent\/40"] [class*="text-accent"],
 .light button[class*="bg-\[\#121316\]"] [class*="text-accent"] {
-  color: #94A3B8 !important;
+  color: #CBD5E1 !important;
 }
 
+.light button[data-folder-tab="active"] .bg-accent,
 .light button[class*="border-accent\/40"] .bg-accent,
 .light button[class*="bg-\[\#121316\]"] .bg-accent {
-  background-color: #1E293B !important;
+  background-color: #E11D48 !important;
   color: #FFFFFF !important;
   box-shadow: none !important;
 }
 
-/* Indicador animado da aba ativa (remove contorno colorido) */
-.light div[class*="border-accent\/50"] {
-  border-color: transparent !important;
-}
-
-/* Botão Inativo das Abas */
+/* Pasta Inativa */
+.light button[data-folder-tab="inactive"],
 .light button[class*="border-transparent"] {
   background-color: transparent !important;
   border: 1px solid transparent !important;
   color: #374151 !important;
 }
 
+.light button[data-folder-tab="inactive"] span,
 .light button[class*="border-transparent"] span {
-  color: #374151 !important;
+  color: #1F2937 !important;
 }
 
+.light button[data-folder-tab="inactive"] [class*="text-accent"] {
+  color: #E11D48 !important;
+}
+
+.light button[data-folder-tab="inactive"]:hover,
 .light button[class*="border-transparent"]:hover {
   background-color: #FFFFFF !important;
   border-color: #E5E7EB !important;
   color: #0F172A !important;
 }
 
+.light button[data-folder-tab="inactive"] [class*="bg-white\/\[0.05\]"],
 .light button[class*="border-transparent"] .bg-white\/\[0.04\] {
   background-color: #E5E7EB !important;
   color: #4B5563 !important;
@@ -307,15 +323,64 @@ body, header, nav, footer, section, [class*="bg-card-bg"], [class*="bg-\[\#"], b
   color: #E11D48 !important;
 }
 
-/* Botão Flutuante (WhatsApp): Sombra suave de elevação limpa sem ruído verde */
-.light a[aria-label="Falar no WhatsApp"],
-.light a[href*="wa.me"][class*="fixed"] {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+/* Botão Flutuante Minimalista (Solicitar análise de 1 corte) em modo claro */
+.light a[data-floating-cta] {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0F172A !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16) !important;
 }
 
-.light a[aria-label="Falar no WhatsApp"] span.animate-ping,
-.light a[href*="wa.me"][class*="fixed"] span.animate-ping {
-  display: none !important;
+.light a[data-floating-cta]:hover {
+  background-color: #1E293B !important;
+}
+
+.light a[data-floating-cta] span,
+.light a[data-floating-cta] svg {
+  color: #FFFFFF !important;
+}
+
+/* Mini-seletor de qualificação no CTA final em modo claro */
+.light button[data-qualify-option="active"] {
+  background-color: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14) !important;
+}
+
+.light button[data-qualify-option="active"] span,
+.light button[data-qualify-option="active"] svg {
+  color: #FFFFFF !important;
+}
+
+.light button[data-qualify-option="inactive"] {
+  background-color: #F8FAFC !important;
+  border-color: #E5E7EB !important;
+  color: #1F2937 !important;
+}
+
+.light button[data-qualify-option="inactive"]:hover {
+  background-color: #FFFFFF !important;
+  border-color: #94A3B8 !important;
+  color: #0F172A !important;
+}
+
+.light button[data-qualify-option="inactive"] span {
+  color: #1F2937 !important;
+}
+
+/* Preserva texto branco em overlays sobre vídeo/modal escuro no modo claro */
+.light [data-dark-surface] {
+  color: #F8FAFC !important;
+}
+
+.light [data-dark-surface] h3,
+.light [data-dark-surface] span:not(.text-emerald-400) {
+  color: #F8FAFC !important;
+}
+
+.light [data-dark-surface] p {
+  color: #CBD5E1 !important;
 }
 
 /* Header fixo em modo claro ao rolar */

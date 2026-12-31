@@ -26,55 +26,39 @@ export default function About() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <h2 className="text-5xl md:text-7xl font-display font-bold tracking-tighter mb-6 leading-none text-[#F8FAFC]">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-[-0.03em] mb-5 leading-[1.05] text-[#F8FAFC] text-balance">
               {t('about.title.1')}
             </h2>
-            <p className="text-2xl md:text-3xl text-[#8A919E] font-light mb-12 font-sans">
+            <p className="text-xl md:text-2xl text-[#94A3B8] font-normal mb-8 font-sans leading-snug">
               {t('about.subtitle.1')}
             </p>
 
-            <div className="flex flex-wrap gap-3 mb-12">
-              {getTags().map((tag) => (
-                <span
-                  key={tag}
-                  className="px-4 py-2 rounded-full border border-white/5 bg-[#1A1C23] text-xs font-mono tracking-[0.08em] uppercase text-[#8A919E]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+            <p className="text-xs font-mono tracking-[0.14em] uppercase text-[#8A919E] mb-10 leading-relaxed">
+              {getTags().join(" · ")}
+            </p>
 
             <div className="p-8 border border-white/5 rounded-2xl bg-[#1A1C23] backdrop-blur-sm relative overflow-hidden group shadow-xl">
               <div className="absolute inset-0 bg-accent/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-              <h3 className="text-xl font-bold mb-4 flex items-center gap-3 text-[#F8FAFC] font-display">
-                <span className="w-2 h-2 rounded-full bg-accent" />
+              <h3 className="text-xl font-bold mb-4 text-[#F8FAFC] font-display tracking-[-0.02em]">
                 {t('about.title.2')}
               </h3>
-              <div className="flex items-center gap-6 text-[#8A919E] font-mono text-sm">
+              <div className="flex items-center gap-5 text-[#8A919E] font-mono text-sm">
                 <span>{t('about.raw')}</span>
-                <MoveRight className="text-accent" />
-                <span className="text-[#F8FAFC] font-bold">{t('about.final')}</span>
+                <MoveRight className="text-accent shrink-0" size={18} />
+                <span className="text-[#F8FAFC] font-semibold">{t('about.final')}</span>
               </div>
-              <p className="mt-6 text-sm text-[#8A919E] leading-relaxed font-sans">
+              <p className="mt-5 text-sm text-[#94A3B8] leading-relaxed font-sans">
                 {t('about.steps')}
               </p>
 
               {/* Softwares & Pipeline Profissional */}
-              <div className="mt-8 pt-6 border-t border-white/5 flex flex-col gap-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-accent font-semibold flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              <div className="mt-7 pt-6 border-t border-white/5 flex flex-col gap-2.5">
+                <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-accent font-semibold">
                   {t('about.pipeline.title')}
                 </span>
-                <div className="flex flex-wrap gap-2">
-                  {['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'CapCut Pro', 'Color Grading', 'Sound Design'].map((tool) => (
-                    <span
-                      key={tool}
-                      className="px-3 py-1 rounded-lg border border-white/10 bg-white/[0.03] text-xs font-mono text-[#F8FAFC]"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-xs sm:text-[13px] font-mono text-[#F8FAFC] leading-relaxed">
+                  {t('about.pipeline.desc')}
+                </p>
               </div>
             </div>
           </motion.div>
@@ -97,8 +81,10 @@ export default function About() {
             </div>
 
             <div className="relative mt-6 md:mt-0 md:absolute md:bottom-12 md:-left-12 p-6 sm:p-8 bg-[#1A1C23] border border-white/5 rounded-2xl shadow-2xl max-w-sm">
-              <h3 className="text-2xl font-bold mb-3 text-[#F8FAFC] font-display">{t('about.title.3')}</h3>
-              <p className="text-[#8A919E] leading-relaxed text-sm font-sans">
+              <h3 className="text-2xl font-bold mb-3 text-[#F8FAFC] font-display tracking-[-0.02em] leading-[1.1]">
+                {t('about.title.3')}
+              </h3>
+              <p className="text-[#94A3B8] leading-relaxed text-sm font-sans font-normal">
                 {t('about.desc')}
               </p>
             </div>
